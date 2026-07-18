@@ -45,7 +45,7 @@ Local build:
 
 ## Social Post URL
 
-`<replace-with-published-social-post-url>`
+<https://www.linkedin.com/posts/john-ajera_kiro-birthday-week-day-5-build-a-custom-share-7484137167124992000-aqTv/>
 
 ## Builder Center Article URL
 
