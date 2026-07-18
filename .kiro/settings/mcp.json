@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "devto-article-mcp": {
+      "command": "node",
+      "args": [
+        "--env-file=/home/johna/workspace/jajera/devto-article-mcp/.env",
+        "/home/johna/workspace/jajera/devto-article-mcp/dist/src/index.js"
+      ],
+      "env": {
+        "WORKSPACE_ROOT": "/home/johna/workspace/jajera/devto-article-mcp",
+        "ARTICLES_ROOT": "articles"
+      },
+      "autoApprove": [
+        "validate_article",
+        "fix_article",
+        "create_devto_draft"
+      ]
+    }
+  }
+}

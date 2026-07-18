@@ -1,0 +1,190 @@
+<mxfile host="65bd71144e">
+    <diagram name="Flow Architecture" id="devto-mcp-flow">
+        <mxGraphModel dx="2046" dy="1613" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2300" pageHeight="950" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title-group" value="" style="group;fontFamily=Helvetica;" parent="1" connectable="0" vertex="1">
+                    <mxGeometry x="40" y="20" width="1370" height="83" as="geometry"/>
+                </mxCell>
+                <mxCell id="title-text" value="&lt;font style=&quot;color: light-dark(rgb(22,25,31), rgb(255,255,255));&quot;&gt;Dev.to Article MCP — Validation-to-Draft Flow&lt;/font&gt;" style="text;html=1;resizable=1;points=[];autosize=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=30;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#16191F,#FFFFFF);" parent="title-group" vertex="1">
+                    <mxGeometry width="1200" height="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle-text" value="&lt;font style=&quot;color: light-dark(rgb(22,25,31), rgb(234,237,237));&quot;&gt;Move Dev.to failures left: actionable local diagnostics, confirmed fixes, then a real unpublished draft&lt;/font&gt;" style="text;html=1;resizable=0;points=[];autosize=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=16;fontStyle=0;fontFamily=Helvetica;fontColor=light-dark(#16191F,#EAEDED);" parent="title-group" vertex="1">
+                    <mxGeometry x="5" y="40" width="1300" height="25" as="geometry"/>
+                </mxCell>
+                <mxCell id="title-separator" value="" style="line;strokeWidth=2;html=1;fontSize=14;strokeColor=#FF9900;fontFamily=Helvetica;" parent="title-group" vertex="1">
+                    <mxGeometry x="5" y="70" width="1360" height="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="pain-bg" value="WITHOUT PREFLIGHT VALIDATION — errors arrive late" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFEBEE,#3A2025);fillStyle=auto;strokeColor=#DD344C;strokeWidth=1.5;verticalAlign=top;align=left;spacingTop=10;spacingLeft=14;fontSize=15;fontStyle=1;fontColor=light-dark(#8B1E2D,#FFCDD2);fontFamily=Helvetica;container=0;pointerEvents=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="130" width="1370" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="pain-local" value="Write article&lt;div&gt;&lt;i&gt;local Markdown&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#2B2B2B);fillStyle=auto;strokeColor=#DD344C;fontColor=light-dark(#16191F,#F5F5F5);fontSize=14;fontStyle=1;fontFamily=Helvetica;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="190" width="230" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="pain-upload" value="Upload / publish attempt&lt;div&gt;&lt;i&gt;validation happens late&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#2B2B2B);fillStyle=auto;strokeColor=#DD344C;fontColor=light-dark(#16191F,#F5F5F5);fontSize=14;fontStyle=1;fontFamily=Helvetica;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="410" y="190" width="250" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="pain-generic" value="Generic failure&lt;div&gt;&lt;i&gt;unclear field / rule / line&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#2B2B2B);fillStyle=auto;strokeColor=#DD344C;fontColor=light-dark(#16191F,#F5F5F5);fontSize=14;fontStyle=1;fontFamily=Helvetica;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="750" y="190" width="250" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="pain-retry" value="Guess, edit, retry&lt;div&gt;&lt;i&gt;slow feedback loop&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#2B2B2B);fillStyle=auto;strokeColor=#DD344C;fontColor=light-dark(#16191F,#F5F5F5);fontSize=14;fontStyle=1;fontFamily=Helvetica;shadow=1;" parent="1" vertex="1">
+                    <mxGeometry x="1090" y="190" width="250" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-pain-1" style="html=1;strokeColor=#DD344C;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="pain-local" target="pain-upload" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-pain-2" style="html=1;strokeColor=#DD344C;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="pain-upload" target="pain-generic" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-pain-3" style="html=1;strokeColor=#DD344C;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="pain-generic" target="pain-retry" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flow-label" value="WITH DEV.TO ARTICLE MCP — fail locally, fix deliberately, connect safely" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=light-dark(#007CBD,#62C4FF);fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="320" width="1370" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="mcp-boundary" value="Custom MCP Server — TypeScript · Node 24 · official SDK · stdio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#0C7B7D0D,#0C7B7D0D);fillStyle=auto;strokeColor=#00A4A6;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=14;fontStyle=1;fontColor=#00A4A6;fontFamily=Helvetica;container=0;pointerEvents=0;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="380" width="865" height="245" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-article" value="Local content" style="fillColor=light-dark(#E8F5E9,#000000);fillStyle=auto;strokeColor=#3F8624;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#3F8624;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-article" value="Markdown&lt;div&gt;&lt;i&gt;articles/**/*.md&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#3F8624;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-article" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-kiro" value="MCP client" style="fillColor=light-dark(#E0F2F1,#000000);fillStyle=auto;strokeColor=#01A88D;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#01A88D;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-kiro" value="Kiro&lt;div&gt;&lt;i&gt;tool orchestration&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-kiro" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-tools" value="Tool layer" style="fillColor=light-dark(#EDE7F6,#000000);fillStyle=auto;strokeColor=#8C4FFF;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#8C4FFF;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="390" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-tools" value="5 MCP tools&lt;div&gt;&lt;i&gt;Zod schemas&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-tools" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-validator" value="Core engine" style="fillColor=light-dark(#FCE4EC,#000000);fillStyle=auto;strokeColor=#E7157B;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#E7157B;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-validator" value="Validator&lt;div&gt;&lt;i&gt;path · read · parse · rules&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-validator" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-diagnostics" value="Feedback" style="fillColor=light-dark(#EDE7F6,#000000);fillStyle=auto;strokeColor=#8C4FFF;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#8C4FFF;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="730" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-diagnostics" value="Diagnostics&lt;div&gt;&lt;i&gt;file · line · rule · hint&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-diagnostics" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-fixer" value="Fixer engine" style="fillColor=light-dark(#FFF2E8,#000000);fillStyle=auto;strokeColor=#ED7100;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#ED7100;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="900" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-fixer" value="Preview + apply&lt;div&gt;&lt;i&gt;dual hash · atomic rename&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-fixer" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-forem-client" value="External adapter" style="fillColor=light-dark(#EDE7F6,#000000);fillStyle=auto;strokeColor=#8C4FFF;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#8C4FFF;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1070" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-forem-client" value="Forem client&lt;div&gt;&lt;i&gt;retry · schema · redact&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-forem-client" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-devto" value="Live platform" style="fillColor=light-dark(#FCE4EC,#000000);fillStyle=auto;strokeColor=#E7157B;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#E7157B;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1240" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-devto" value="Dev.to&lt;div&gt;&lt;i&gt;Forem REST API&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-devto" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="group-draft" value="Result" style="fillColor=light-dark(#E8F5E9,#000000);fillStyle=auto;strokeColor=#3F8624;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#3F8624;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1410" y="430" width="120" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-draft" value="Draft ID + URL&lt;div&gt;&lt;i&gt;published: false&lt;/i&gt;&lt;/div&gt;" style="sketch=0;outlineConnect=0;fontColor=light-dark(#232F3E,#F5F5F5);fillColor=#3F8624;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.generic_application;fontFamily=Helvetica;shadow=1;" parent="group-draft" vertex="1">
+                    <mxGeometry x="36" y="30" width="48" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-main-1" style="html=1;strokeColor=#007CBD;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="group-article" target="group-kiro" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-main-2" style="html=1;strokeColor=#007CBD;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="group-kiro" target="group-tools" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-main-3" style="html=1;strokeColor=#007CBD;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="group-tools" target="group-validator" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-main-4" style="html=1;strokeColor=#007CBD;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="group-validator" target="group-diagnostics" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-main-5" style="html=1;strokeColor=#007CBD;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="group-diagnostics" target="group-fixer" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-main-6" style="html=1;strokeColor=#007CBD;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="group-fixer" target="group-forem-client" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-main-7" style="html=1;strokeColor=#007CBD;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="group-forem-client" target="group-devto" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-main-8" style="html=1;strokeColor=#007CBD;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;rounded=0;curved=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="group-devto" target="group-draft" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="safety-note" value="&lt;b&gt;Safety gates&lt;/b&gt; · workspace containment · bounded UTF-8 reads · deterministic rules · exact preview hashes · atomic write · draft-only payload" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#EDF3FF,#305363);fillStyle=auto;strokeColor=#6C8EBF;fontColor=light-dark(#16191F,#FFFFFF);fontSize=13;align=left;verticalAlign=middle;spacingLeft=14;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="650" width="1010" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-bg" value="" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;fillColor=light-dark(#EDF3FF,#305363);fillStyle=auto;strokeColor=#6C8EBF;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1580" y="30" width="620" height="800" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-title" value="How the improved flow works" style="text;html=1;align=left;verticalAlign=top;fontSize=20;fontStyle=1;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="55" width="550" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-1-badge" value="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=18;fontFamily=Helvetica;shadow=1;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="110" width="40" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-1-text" value="&lt;b&gt;Repository input&lt;/b&gt;&lt;div&gt;Use the real local Markdown file as the source of truth.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="1665" y="105" width="500" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-2-badge" value="2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=18;fontFamily=Helvetica;shadow=1;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="185" width="40" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-2-text" value="&lt;b&gt;Kiro invokes typed tools&lt;/b&gt;&lt;div&gt;Five focused MCP tools over JSON-RPC / stdio.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="1665" y="180" width="500" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-3-badge" value="3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=18;fontFamily=Helvetica;shadow=1;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="260" width="40" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-3-text" value="&lt;b&gt;Validate before upload&lt;/b&gt;&lt;div&gt;Path safety, UTF-8, YAML, Markdown AST, and rule catalog.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="1665" y="255" width="500" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-4-badge" value="4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=18;fontFamily=Helvetica;shadow=1;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="340" width="40" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-4-text" value="&lt;b&gt;Explain exactly what failed&lt;/b&gt;&lt;div&gt;File, line, stable rule ID, severity, and fix hint.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="1665" y="335" width="500" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-5-badge" value="5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=18;fontFamily=Helvetica;shadow=1;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="420" width="40" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-5-text" value="&lt;b&gt;Preview, confirm, apply&lt;/b&gt;&lt;div&gt;No write until approval; stale plans are rejected.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="1665" y="415" width="500" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-6-badge" value="6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=18;fontFamily=Helvetica;shadow=1;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="500" width="40" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-6-text" value="&lt;b&gt;Revalidate locally&lt;/b&gt;&lt;div&gt;Only a clean article reaches the network adapter.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="1665" y="495" width="500" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-7-badge" value="7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=18;fontFamily=Helvetica;shadow=1;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="580" width="40" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-7-text" value="&lt;b&gt;Create a live draft safely&lt;/b&gt;&lt;div&gt;Strip frontmatter; force published: false; retry transient errors.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="1665" y="575" width="500" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-8-badge" value="8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=18;fontFamily=Helvetica;shadow=1;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="665" width="40" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-8-text" value="&lt;b&gt;Return proof&lt;/b&gt;&lt;div&gt;Real Dev.to draft ID + URL; local article remains repository-owned.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=light-dark(#16191F,#FFFFFF);fontFamily=Helvetica;whiteSpace=wrap;" parent="1" vertex="1">
+                    <mxGeometry x="1665" y="660" width="500" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-value" value="Outcome: fast, actionable feedback before any remote side effect." style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#E8F5E9,#18351D);fillStyle=auto;strokeColor=#3F8624;fontColor=light-dark(#1E5B25,#B9F6C0);fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=14;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1610" y="750" width="550" height="50" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

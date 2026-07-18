@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.pyc
+
+# Demo build trash (keep stills, video, and scripts in docs/)
+docs/demo/captures/.venv/
+docs/demo/captures/_build/
+docs/demo/captures/generated/

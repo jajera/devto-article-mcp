@@ -1,0 +1,53 @@
+{
+  "name": "devto-article-mcp",
+  "version": "1.0.0",
+  "description": "Offline-first Dev.to article validation, fixing, and draft creation over MCP",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "devto-article-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:property": "vitest run tests/property",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "smoke:live-draft": "tsx scripts/live-draft-smoke.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jajera/devto-article-mcp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jajera/devto-article-mcp/issues"
+  },
+  "homepage": "https://github.com/jajera/devto-article-mcp#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "fast-check": "^4.9.0",
+    "msw": "^2.15.0",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}
